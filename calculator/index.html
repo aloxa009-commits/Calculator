@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+    <div> 
+        <div>
+            <table class="center">
+            <tr>
+                <th>
+                    <input id="a1" type="number" class="input1">
+                </th>
+                <th rowspan="2">
+                    <select  id="a2" class="select">
+                    <option value="?">?</option>
+                    <option value="+">+</option>
+                    <option value="-">-</option>
+                    <option value="*">*</option>
+                    <option value="/">/</option>
+                    </select>
+                </th>
+            </tr>
+            <br>
+             <tr>
+                <td>
+                    <input id="a3" type="number" class="input2">
+                </td>
+            </tr>
+            </table>
+            <div>
+                <a id="a4" class="result">0</a>
+            </div>
+        </div>
+         <div class="buttons2">
+                <button onclick="Plus()">+</button>
+                <button onclick="Minus()">-</button>
+                <button onclick="Multiply()">*</button>
+                <button onclick="Divide()">/</button>
+            </div>
+        <div class="buttons">
+           
+            <div>
+                <button onclick="One()">1</button>
+                <button onclick="Two()">2</button>
+                <button onclick="Three()">3</button>
+            </div>
+            <div>
+                <button onclick="Four()">4</button>
+                <button onclick="Five()">5</button> 
+                <button onclick="Six()">6</button>
+            </div>
+            <div>
+                <button onclick="Seven()">7</button>
+                <button onclick="Eight()">8</button>
+                <button onclick="Nine()">9</button>
+            </div>
+            <div>
+                <button onclick="DelAll()">AC</button>
+                <button onclick="Zero()">0</button>
+                <button onclick="Equals()">=</button>
+            </div>    
+            <div>
+                <table id="history">
+                    <tr>
+                        <th>
+                            <a class="history">History:</a>
+                        </th>
+                        <th></th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <a class="history"></a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script>
+        function Plus(){
+            document.getElementById('a2').value = '+';
+        }
+        function Minus(){
+            document.getElementById('a2').value = '-';
+        }
+        function Multiply(){
+            document.getElementById('a2').value = '*';
+        }
+        function Divide(){
+            document.getElementById('a2').value = '/';
+        }
+        function One(){
+            let a = document.getElementById('a2').value;
+            if (a == '?'){
+                document.getElementById('a1').value += '1';
+            }
+            else {
+                document.getElementById('a3').value += '1';
+            }
+        }
+        function Two(){
+            let a = document.getElementById('a2').value;
+            if (a == '?'){
+                document.getElementById('a1').value += '2';
+            }
+            else {
+                document.getElementById('a3').value += '2';
+            }
+        }
+        function Three(){
+            let a = document.getElementById('a2').value;
+            if (a == '?'){
+                document.getElementById('a1').value += '3';
+            }
+            else {
+                document.getElementById('a3').value += '3';
+            }
+        }
+        function Four(){
+            let a = document.getElementById('a2').value;
+            if (a == '?'){
+                document.getElementById('a1').value += '4';
+            }
+            else {
+                document.getElementById('a3').value += '4';
+            }   
+        }
+        function Five(){
+            let a = document.getElementById('a2').value;
+            if (a == '?'){
+                document.getElementById('a1').value += '5';
+            }
+            else {
+                document.getElementById('a3').value += '5';
+            }
+        }
+        function Six(){
+            let a = document.getElementById('a2').value;
+            if (a == '?'){
+                document.getElementById('a1').value += '6';
+            }
+            else {
+                document.getElementById('a3').value += '6';
+            }
+        }
+        function Seven (){
+            let a = document.getElementById('a2').value;
+            if (a == '?'){
+                document.getElementById('a1').value += '7';
+            }
+            else {
+                document.getElementById('a3').value += '7';
+            }
+        }
+        function Eight(){
+            let a = document.getElementById('a2').value;
+            if (a == '?'){
+                document.getElementById('a1').value += '8';
+            }
+            else {
+                document.getElementById('a3').value += '8';
+            }
+        }
+        function Nine(){
+            let a = document.getElementById('a2').value;
+            if (a == '?'){
+                document.getElementById('a1').value += '9';
+            }
+            else {
+                document.getElementById('a3').value += '9';
+            }
+        }
+        function Zero(){
+            let a = document.getElementById('a2').value;
+            if (a == '?'){
+                document.getElementById('a1').value += '0';
+            }
+            else {
+                document.getElementById('a3').value += '0';
+            }
+        }
+        function DelAll(){
+            document.getElementById('a1').value = '';
+            document.getElementById('a2').value = '?';
+            document.getElementById('a3').value = '';
+            document.getElementById('a4').innerHTML = '0';
+        }   
+      function Equals(){
+        let x = parseFloat(document.getElementById('a1').value);
+        let y = parseFloat(document.getElementById('a3').value);
+        let op = document.getElementById('a2').value;
+        let result;
+        if (op == '+'){
+            result = x + y;
+        }
+        else if (op == '-'){
+            result = x - y;
+        }
+        else if (op == '*'){
+            result = x * y;
+        }
+        else if (op == '/'){
+            if (y == 0){
+                result = 'Error';
+            }
+            else
+            result = x / y;
+        }
+        document.getElementById('a4').innerHTML = result;
+        let table = document.getElementById("history");
+        let footer = table.createTFoot();
+        let row = footer.insertRow(0);
+        row.insertCell(0);
+        let cell = row.insertCell(1);
+        cell.innerHTML = "" + x + " " + op + " " + y + " = " + result + "";
+      }
+    </script>
+</body>
+</html>
